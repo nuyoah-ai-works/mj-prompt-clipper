@@ -1,0 +1,64 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "Referer",
+          "operation": "set",
+          "value": "https://www.midjourney.com/"
+        },
+        {
+          "header": "Origin",
+          "operation": "remove"
+        }
+      ]
+    },
+    "condition": {
+      "urlFilter": "||cdn.midjourney.com/",
+      "excludedInitiatorDomains": [
+        "midjourney.com",
+        "www.midjourney.com",
+        "alpha.midjourney.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest",
+        "image",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "Referer",
+          "operation": "set",
+          "value": "https://www.midjourney.com/"
+        },
+        {
+          "header": "Origin",
+          "operation": "remove"
+        }
+      ]
+    },
+    "condition": {
+      "urlFilter": "||mj.run/",
+      "excludedInitiatorDomains": [
+        "midjourney.com",
+        "www.midjourney.com",
+        "alpha.midjourney.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest",
+        "image",
+        "other"
+      ]
+    }
+  }
+]

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "version": "0.3.0",
+  "releasedAt": "2026-12-25",
+  "repo": "nuyoah-ai-works/mj-prompt-clipper",
+  "extensionDir": "midjourney-eagle-clipper",
+  "releaseZipUrl": "https://github.com/nuyoah-ai-works/mj-prompt-clipper/releases/latest/download/midjourney-eagle-clipper-chrome.zip",
+  "releasePageUrl": "https://github.com/nuyoah-ai-works/mj-prompt-clipper/releases/latest",
+  "notes": "支持插件内一键从 GitHub 同步热重载、无损 PNG 原图拉取与本地原图提示词读取器",
+  "files": [
+    {
+      "path": "background.js",
+      "size": 52023,
+      "sha256": "88f614a804fe347e6cb2c0c7c573fc5f7d1e25ab1f57af7ae1867b96ed3a1991"
+    },
+    {
+      "path": "content-main.js",
+      "size": 15507,
+      "sha256": "618fdeecda9d09191d5ee485d4e5f7fc09740252113812dfcf7a612c78dad377"
+    },
+    {
+      "path": "content-ui.js",
+      "size": 89970,
+      "sha256": "dd455b51ad1a2f6572a8706539f7c59f6a988864927549c417315f57089e69e0"
+    },
+    {
+      "path": "dnr-rules.json",
+      "size": 1261,
+      "sha256": "d564984e7dbcae9537bbf384f04e6b789b34c758d7e28610afbef684568af482"
+    },
+    {
+      "path": "icons/icon-128.png",
+      "size": 12493,
+      "sha256": "b9e5863d04a2bc1af8f4ddbc923725a80cf48eaae14ba561afaee252d162df49"
+    },
+    {
+      "path": "icons/icon-16.png",
+      "size": 941,
+      "sha256": "97d1164ec925a866b004276d99497be7f3657e1420d62d2f1e918baf08db7dca"
+    },
+    {
+      "path": "icons/icon-32.png",
+      "size": 2413,
+      "sha256": "007d6a3adbf3e1912438869135537cd8eb102c01061ad8a56995128893dffa03"
+    },
+    {
+      "path": "icons/icon-48.png",
+      "size": 4097,
+      "sha256": "e10c3e74ad713161e28036400163429e69211d4002b69e35720e7a9311ed4b46"
+    },
+    {
+      "path": "manifest.json",
+      "size": 1923,
+      "sha256": "904cfcc6f1eea96744c3a505607d4ad1bbf99bebbd98677d741bfacd5fd3af5a"
+    },
+    {
+      "path": "onboarding.html",
+      "size": 59540,
+      "sha256": "d0e1f31f5685f96443e4555c3f06edf8cff5bd97855f28981d0e7b2f9f514a18"
+    },
+    {
+      "path": "onboarding.js",
+      "size": 38952,
+      "sha256": "d96d8e355371fec72f364a4fb4031311a02dac089dc5fb2e6c52e41a63f06e7a"
+    },
+    {
+      "path": "popup.html",
+      "size": 37640,
+      "sha256": "1b3e118e4a65b7b23bdae4b6c73d85e71665ec6cde4911b0c194bb560c545fb1"
+    },
+    {
+      "path": "popup.js",
+      "size": 29044,
+      "sha256": "0305347d1b1499cb7ca4cb273543108602ad5a84e3da7dc01e112ad864b8849c"
+    }
+  ]
+}

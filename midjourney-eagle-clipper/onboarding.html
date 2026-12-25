@@ -1,0 +1,1838 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title id="onb-doc-title">MJ 原图与提示词采集器 · 快速上手</title>
+    <style>
+      :root {
+        --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+        --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Consolas", Menlo, Monaco, monospace;
+        --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        --r-outer: 20px;
+        --r-mid: 13px;
+        --r-inner: 9px;
+      }
+
+      :root[data-mode="light"] {
+        color-scheme: light;
+        --winter-deep: #3C326E;
+        --winter-deep-contrast: #FFFFFF;
+        --winter-slate: #6D7A9E;
+        --winter-mist: #8C9FC3;
+        --winter-ice: #C4DCED;
+        --bg-canvas: #F3F6FB;
+        --bg-glow:
+          radial-gradient(880px 380px at 14% -8%, rgba(196, 220, 237, 0.62), transparent 68%),
+          radial-gradient(720px 340px at 88% -6%, rgba(140, 159, 195, 0.24), transparent 70%);
+        --bg-paper: #FFFFFF;
+        --bg-recess: #F2F5FA;
+        --bg-recess-2: #E6ECF5;
+        --ink-1: #201C3D;
+        --ink-2: #464B6B;
+        --ink-3: #727B99;
+        --line: rgba(60, 50, 110, 0.08);
+        --line-strong: rgba(60, 50, 110, 0.15);
+        --brand-wx: #07C160;
+        --brand-wx-bg: rgba(7, 193, 96, 0.11);
+        --brand-wx-border: rgba(7, 193, 96, 0.28);
+        --accent-soft: rgba(60, 50, 110, 0.085);
+        --accent-border: rgba(60, 50, 110, 0.30);
+        --accent-glow: rgba(60, 50, 110, 0.12);
+        --callout-bg: #FFFDF8;
+        --callout-ink: #2A2254;
+        --callout-border: rgba(60, 50, 110, 0.24);
+        --cover-bg:
+          radial-gradient(circle at 86% 18%, rgba(255, 252, 238, 0.42), transparent 52%),
+          linear-gradient(154deg, #3C326E 0%, #6576A1 54%, #A9C2DF 100%);
+        --shadow-card:
+          0 1px 2px rgba(32, 28, 61, 0.025),
+          0 12px 30px -14px rgba(60, 50, 110, 0.09),
+          0 0 0 0.5px rgba(60, 50, 110, 0.085),
+          inset 0 1px 0 rgba(255, 255, 255, 0.94);
+        --shadow-primary:
+          0 2px 6px rgba(60, 50, 110, 0.06),
+          0 18px 40px -14px rgba(60, 50, 110, 0.18),
+          0 0 0 1.5px var(--accent-border),
+          inset 0 1px 0 rgba(255, 255, 255, 0.96);
+        --shadow-pill:
+          0 1px 3px rgba(32, 28, 61, 0.09),
+          0 0 0 0.5px rgba(32, 28, 61, 0.06);
+      }
+
+      :root[data-mode="dark"] {
+        color-scheme: dark;
+        --winter-deep: #9BAEE0;
+        --winter-deep-contrast: #0D101B;
+        --winter-slate: #7D90BD;
+        --winter-mist: #8C9FC3;
+        --winter-ice: #C4DCED;
+        --bg-canvas: #0D101B;
+        --bg-glow:
+          radial-gradient(880px 380px at 16% -10%, rgba(60, 50, 110, 0.38), transparent 68%),
+          radial-gradient(720px 340px at 86% -8%, rgba(124, 83, 121, 0.2), transparent 70%);
+        --bg-paper: #141827;
+        --bg-recess: #1B2033;
+        --bg-recess-2: #242B42;
+        --ink-1: #F2F5FA;
+        --ink-2: #C8D1E4;
+        --ink-3: #8893B0;
+        --line: rgba(196, 220, 237, 0.09);
+        --line-strong: rgba(196, 220, 237, 0.16);
+        --brand-wx: #24D174;
+        --brand-wx-bg: rgba(36, 209, 116, 0.15);
+        --brand-wx-border: rgba(36, 209, 116, 0.34);
+        --accent-soft: rgba(155, 174, 224, 0.15);
+        --accent-border: rgba(155, 174, 224, 0.38);
+        --accent-glow: rgba(60, 50, 110, 0.42);
+        --callout-bg: #232A45;
+        --callout-ink: #F4F7FC;
+        --callout-border: rgba(196, 220, 237, 0.36);
+        --cover-bg:
+          radial-gradient(circle at 86% 18%, rgba(196, 220, 237, 0.22), transparent 56%),
+          linear-gradient(154deg, #2D2654 0%, #3E4C78 58%, #5D749E 100%);
+        --shadow-card:
+          0 16px 38px -14px rgba(0, 0, 0, 0.62),
+          0 0 0 0.5px rgba(196, 220, 237, 0.10),
+          inset 0 0.5px 0 rgba(255, 255, 255, 0.06);
+        --shadow-primary:
+          0 20px 44px -14px rgba(0, 0, 0, 0.72),
+          0 0 28px -6px var(--accent-glow),
+          0 0 0 1.5px var(--accent-border),
+          inset 0 0.5px 0 rgba(255, 255, 255, 0.09);
+        --shadow-pill:
+          0 2px 6px rgba(0, 0, 0, 0.5),
+          inset 0 0.5px 0 rgba(255, 255, 255, 0.1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        background-color: var(--bg-canvas);
+        background-image: var(--bg-glow);
+        background-attachment: fixed;
+        color: var(--ink-1);
+        font-family: var(--sans);
+        font-size: 13.5px;
+        line-height: 1.5;
+      }
+
+      .tabular {
+        font-variant-numeric: tabular-nums;
+        font-feature-settings: "tnum" 1;
+      }
+
+      .page-shell {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px 24px 40px;
+      }
+
+      /* Compact Top Bar */
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand-mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        background: var(--cover-bg);
+        color: #FFFFFF;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: var(--shadow-pill);
+        flex-shrink: 0;
+      }
+
+      .brand-mark svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      .brand-title {
+        font-size: 16px;
+        font-weight: 680;
+        letter-spacing: -0.02em;
+        color: var(--ink-1);
+      }
+
+      .top-controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .seg-pill-group {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px;
+        border-radius: 999px;
+        background: var(--bg-recess-2);
+        border: 1px solid var(--line);
+      }
+
+      .seg-pill-btn {
+        appearance: none;
+        border: none;
+        background: transparent;
+        color: var(--ink-3);
+        font-family: var(--sans);
+        font-size: 12px;
+        font-weight: 560;
+        height: 26px;
+        padding: 0 11px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .seg-pill-btn.is-active {
+        background: var(--bg-paper);
+        color: var(--ink-1);
+        font-weight: 640;
+        box-shadow: var(--shadow-pill);
+      }
+
+      .primary-btn,
+      .secondary-btn {
+        appearance: none;
+        height: 32px;
+        padding: 0 13px;
+        border-radius: 9px;
+        font-family: var(--sans);
+        font-size: 12.5px;
+        font-weight: 620;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+      }
+
+      .primary-btn {
+        border: none;
+        background: var(--winter-deep);
+        color: var(--winter-deep-contrast);
+        box-shadow: var(--shadow-pill);
+      }
+
+      .primary-btn:hover {
+        opacity: 0.93;
+        transform: translateY(-0.5px);
+      }
+
+      .secondary-btn {
+        border: 1px solid var(--line-strong);
+        background: var(--bg-paper);
+        color: var(--ink-1);
+      }
+
+      .secondary-btn:hover {
+        background: var(--accent-soft);
+        border-color: var(--winter-mist);
+        color: var(--winter-deep);
+      }
+
+      .primary-btn svg,
+      .secondary-btn svg {
+        width: 13.5px;
+        height: 13.5px;
+        flex-shrink: 0;
+      }
+
+      /* Horizontal Progress Stepper Rail (1 ──→ 2 ──→ 3) */
+      .stepper-rail {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 13px 20px;
+        margin-bottom: 18px;
+        border-radius: 16px;
+        background: var(--bg-paper);
+        box-shadow: var(--shadow-card);
+      }
+
+      .stepper-node {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .stepper-circle {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 1.5px solid var(--line-strong);
+        background: var(--bg-recess);
+        color: var(--ink-2);
+        font-family: var(--mono);
+        font-size: 12.5px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      }
+
+      .stepper-circle svg {
+        width: 14px;
+        height: 14px;
+        display: none;
+      }
+
+      .stepper-node.is-active .stepper-circle {
+        background: var(--winter-deep);
+        border-color: var(--winter-deep);
+        color: var(--winter-deep-contrast);
+        box-shadow: 0 0 0 4px var(--accent-soft);
+      }
+
+      .stepper-node.is-done .stepper-circle {
+        background: var(--brand-wx);
+        border-color: var(--brand-wx);
+        color: #FFFFFF;
+        box-shadow: 0 0 0 4px var(--brand-wx-bg);
+      }
+
+      .stepper-node.is-done .stepper-circle .step-num {
+        display: none;
+      }
+
+      .stepper-node.is-done .stepper-circle svg {
+        display: block;
+      }
+
+      .stepper-label {
+        font-size: 13px;
+        font-weight: 640;
+        color: var(--ink-2);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .stepper-node.is-active .stepper-label {
+        color: var(--ink-1);
+        font-weight: 700;
+      }
+
+      .stepper-node.is-done .stepper-label {
+        color: var(--ink-1);
+      }
+
+      .stepper-track {
+        flex: 1;
+        min-width: 28px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        color: var(--ink-3);
+        opacity: 0.55;
+        transition: color 0.2s ease, opacity 0.2s ease;
+      }
+
+      .stepper-track-line {
+        flex: 1;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+      }
+
+      .stepper-track svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+
+      .stepper-track.is-done {
+        color: var(--brand-wx);
+        opacity: 1;
+      }
+
+      .stepper-track.is-active {
+        color: var(--winter-deep);
+        opacity: 0.9;
+      }
+
+      /* 3 Connected Flow Cards (1 → 2 → 3 on >=980px, 1 ↓ 2 ↓ 3 on <980px) */
+      .flow-grid {
+        display: grid;
+        grid-template-columns: minmax(236px, 0.86fr) 26px minmax(252px, 0.92fr) 26px minmax(332px, 1.26fr);
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .flow-connector {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--winter-slate);
+      }
+
+      .flow-connector-pill {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--bg-paper);
+        border: 1px solid var(--line-strong);
+        box-shadow: var(--shadow-pill);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--winter-deep);
+        transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      }
+
+      .flow-connector.is-done .flow-connector-pill {
+        background: var(--brand-wx-bg);
+        border-color: var(--brand-wx-border);
+        color: var(--brand-wx);
+      }
+
+      .flow-connector-pill svg {
+        width: 13px;
+        height: 13px;
+      }
+
+      .step-card {
+        background: var(--bg-paper);
+        border-radius: var(--r-outer);
+        box-shadow: var(--shadow-card);
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        min-width: 0;
+        transition: box-shadow 0.2s ease, transform 0.2s ease;
+      }
+
+      .step-card.is-primary {
+        box-shadow: var(--shadow-primary);
+      }
+
+      .step-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .step-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--ink-1);
+        letter-spacing: -0.01em;
+      }
+
+      .step-num-badge {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 700;
+        height: 22px;
+        padding: 0 7px;
+        border-radius: 6px;
+        background: var(--accent-soft);
+        color: var(--winter-deep);
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .step-card.is-primary .step-num-badge {
+        background: var(--winter-deep);
+        color: var(--winter-deep-contrast);
+      }
+
+      .step-done-chip {
+        display: none;
+        align-items: center;
+        gap: 4px;
+        height: 22px;
+        padding: 0 8px;
+        border-radius: 999px;
+        background: var(--brand-wx-bg);
+        color: var(--brand-wx);
+        font-size: 11px;
+        font-weight: 650;
+      }
+
+      .step-done-chip svg {
+        width: 12px;
+        height: 12px;
+      }
+
+      .step-card.is-done .step-done-chip {
+        display: inline-flex;
+      }
+
+      /* Step 1: Visual Chrome Toolbar Pin Diagram & 2 Short Lines */
+      .pin-diagram-box {
+        border-radius: var(--r-mid);
+        background: var(--bg-recess);
+        border: 1px solid var(--line);
+        padding: 10px;
+        overflow: hidden;
+      }
+
+      .pin-diagram-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .short-checklist {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .short-checklist li {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 9px 11px;
+        border-radius: 10px;
+        background: var(--bg-recess);
+        border: 1px solid var(--line);
+        font-size: 12.5px;
+        font-weight: 620;
+        color: var(--ink-1);
+        white-space: nowrap;
+      }
+
+      .short-checklist li svg {
+        width: 15px;
+        height: 15px;
+        color: var(--winter-deep);
+        flex-shrink: 0;
+      }
+
+      .step1-action-wrap {
+        margin-top: auto;
+      }
+
+      .step1-btn {
+        width: 100%;
+      }
+
+      .step-card.is-done .step1-btn {
+        border-color: var(--brand-wx-border);
+        background: var(--brand-wx-bg);
+        color: var(--brand-wx);
+      }
+
+      /* Step 2: Save Destination Status Pill + 1 Short Line */
+      .dest-stage {
+        border-radius: var(--r-mid);
+        background: var(--bg-recess);
+        border: 1px solid var(--line-strong);
+        padding: 16px 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .live-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 36px;
+        padding: 6px 13px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 680;
+        background: var(--brand-wx-bg);
+        border: 1px solid var(--brand-wx-border);
+        color: var(--brand-wx);
+        max-width: 100%;
+      }
+
+      .live-badge.is-local {
+        background: var(--accent-soft);
+        border-color: var(--line-strong);
+        color: var(--winter-deep);
+      }
+
+      #eagle-live-text {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .live-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentColor;
+        flex-shrink: 0;
+      }
+
+      .dest-panel {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .dest-one-liner {
+        font-size: 12.5px;
+        font-weight: 590;
+        color: var(--ink-2);
+        line-height: 1.4;
+      }
+
+      .eagle-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      details.token-drawer {
+        margin-top: auto;
+        background: var(--bg-recess);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 8px 11px;
+      }
+
+      details.token-drawer summary {
+        list-style: none;
+        cursor: pointer;
+        user-select: none;
+        font-size: 12px;
+        font-weight: 580;
+        color: var(--ink-3);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      details.token-drawer summary::-webkit-details-marker {
+        display: none;
+      }
+
+      details.token-drawer summary svg {
+        width: 13px;
+        height: 13px;
+        color: var(--ink-3);
+        transition: transform 0.16s ease;
+      }
+
+      details.token-drawer[open] summary svg {
+        transform: rotate(180deg);
+      }
+
+      .token-row {
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        gap: 6px;
+      }
+
+      .token-input {
+        flex: 1;
+        min-width: 0;
+        height: 30px;
+        padding: 0 9px;
+        border-radius: 8px;
+        border: 1px solid var(--line-strong);
+        background: var(--bg-paper);
+        color: var(--ink-1);
+        font-family: var(--mono);
+        font-size: 11.5px;
+        outline: none;
+      }
+
+      .token-input:focus {
+        border-color: var(--winter-mist);
+      }
+
+      /* Step 3: Click Once to Test Save */
+      .step3-headline {
+        margin: -4px 0 0;
+        font-size: 15.5px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        color: var(--ink-1);
+      }
+
+      .sandbox-stage-wrap {
+        position: relative;
+      }
+
+      .sandbox-stage {
+        position: relative;
+        border-radius: 14px;
+        overflow: hidden;
+        background: linear-gradient(162deg, #1E1B38 0%, #37466F 48%, #7F9EC2 100%);
+        box-shadow:
+          0 10px 24px -10px rgba(32, 28, 61, 0.28),
+          0 0 0 1px var(--line-strong);
+        user-select: none;
+      }
+
+      .sandbox-artwork {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+      }
+
+      /* Animated Pulse Ring + Visual Pointer Callout Badge */
+      .save-target-anchor {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 5;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .save-pulse-ring {
+        position: absolute;
+        inset: -5px;
+        border-radius: 999px;
+        border: 2px solid rgba(255, 253, 245, 0.88);
+        pointer-events: none;
+        animation: savePulseRing 1.75s var(--ease-expo) infinite;
+      }
+
+      @keyframes savePulseRing {
+        0% {
+          transform: scale(0.96);
+          opacity: 0.92;
+        }
+        75% {
+          transform: scale(1.13, 1.34);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1.15, 1.38);
+          opacity: 0;
+        }
+      }
+
+      .pointer-callout {
+        position: absolute;
+        top: 6px;
+        right: 166px;
+        z-index: 6;
+        appearance: none;
+        border: 1.5px solid var(--callout-border);
+        background: var(--callout-bg);
+        color: var(--callout-ink);
+        height: 28px;
+        padding: 0 10px;
+        border-radius: 999px;
+        font-family: var(--sans);
+        font-size: 12px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        white-space: nowrap;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(13, 16, 27, 0.28);
+        animation: pointerNudge 1.4s ease-in-out infinite;
+      }
+
+      .pointer-callout svg {
+        width: 13px;
+        height: 13px;
+        color: var(--winter-deep);
+        flex-shrink: 0;
+      }
+
+      @keyframes pointerNudge {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(4px, 2px);
+        }
+      }
+
+      .sandbox-stage-wrap.is-saved .save-pulse-ring,
+      .sandbox-stage-wrap.is-saved .pointer-callout {
+        display: none;
+      }
+
+      .liquid-save-capsule {
+        position: relative;
+        appearance: none;
+        border: 1px solid rgba(255, 255, 255, 0.52);
+        background: rgba(28, 24, 56, 0.78);
+        backdrop-filter: blur(14px) saturate(150%);
+        -webkit-backdrop-filter: blur(14px) saturate(150%);
+        color: #FFFFFF;
+        height: 34px;
+        padding: 0 13px;
+        border-radius: 999px;
+        font-family: var(--sans);
+        font-size: 12px;
+        font-weight: 650;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+        box-shadow:
+          0 8px 22px rgba(13, 16, 27, 0.38),
+          inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        transition: transform 0.15s var(--ease-expo), background 0.15s ease, border-color 0.15s ease;
+      }
+
+      .liquid-save-capsule:hover {
+        transform: translateY(-1px) scale(1.02);
+        background: rgba(60, 50, 110, 0.92);
+        border-color: rgba(255, 255, 255, 0.8);
+      }
+
+      .liquid-save-capsule.is-saved {
+        background: rgba(7, 150, 82, 0.9);
+        border-color: rgba(255, 255, 255, 0.62);
+      }
+
+      .liquid-save-capsule svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+
+      .sandbox-overlay-meta {
+        position: absolute;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        padding: 7px 10px;
+        border-radius: 10px;
+        background: rgba(16, 18, 32, 0.66);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .sandbox-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
+      .overlay-pill {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        padding: 2px 7px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        color: #FFFFFF;
+      }
+
+      .overlay-pill.is-accent {
+        background: rgba(196, 220, 237, 0.30);
+        color: #E9F3FC;
+        font-weight: 600;
+      }
+
+      /* Crisp Compact Receipt */
+      .receipt-box {
+        padding: 12px;
+        border-radius: 13px;
+        background: var(--bg-recess);
+        border: 1px solid var(--brand-wx-border);
+        display: none;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .receipt-box.is-visible {
+        display: flex;
+      }
+
+      .receipt-summary-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .receipt-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 12.5px;
+        font-weight: 680;
+        color: var(--brand-wx);
+      }
+
+      .receipt-status svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+
+      .receipt-inline-codes {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+
+      .meta-pill {
+        font-family: var(--mono);
+        font-size: 11px;
+        padding: 2px 7px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--winter-deep);
+        font-weight: 640;
+      }
+
+      .receipt-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .mini-action-btn {
+        appearance: none;
+        height: 30px;
+        padding: 0 10px;
+        border-radius: 8px;
+        border: 1px solid var(--line-strong);
+        background: var(--bg-paper);
+        color: var(--ink-1);
+        font-family: var(--sans);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .mini-action-btn:hover {
+        background: var(--accent-soft);
+        border-color: var(--winter-mist);
+        color: var(--winter-deep);
+      }
+
+      .receipt-cta-btn {
+        margin-left: auto;
+        height: 30px;
+        padding: 0 12px;
+        font-size: 12px;
+      }
+
+      /* Compact 4-Chip Gesture Strip */
+      .gesture-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: auto;
+      }
+
+      .gesture-chip {
+        display: inline-flex;
+        align-items: center;
+        height: 25px;
+        padding: 0 9px;
+        border-radius: 7px;
+        background: var(--bg-recess);
+        border: 1px solid var(--line);
+        color: var(--ink-2);
+        font-size: 11.5px;
+        font-weight: 590;
+        white-space: nowrap;
+      }
+
+      .gesture-chip.is-kbd {
+        font-family: var(--mono);
+        color: var(--winter-deep);
+        border-color: var(--line-strong);
+        font-weight: 640;
+      }
+
+      /* Offline Local Image Metadata & Prompt Inspector */
+      .inspector-card {
+        margin-top: 18px;
+        background: var(--bg-paper);
+        border-radius: var(--r-outer);
+        box-shadow: var(--shadow-card);
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        transition: box-shadow 0.2s ease;
+      }
+
+      .inspector-card.is-highlighted {
+        box-shadow: var(--shadow-primary);
+      }
+
+      .inspector-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .inspector-title-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .inspector-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--ink-1);
+      }
+
+      .inspector-title svg {
+        width: 16px;
+        height: 16px;
+        color: var(--winter-deep);
+      }
+
+      .inspector-privacy-chip {
+        font-size: 11px;
+        font-weight: 620;
+        padding: 2px 9px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--winter-deep);
+      }
+
+      .inspector-dropzone {
+        border: 1.5px dashed var(--line-strong);
+        border-radius: 13px;
+        background: var(--bg-recess);
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        cursor: pointer;
+        color: var(--ink-2);
+        font-size: 12.5px;
+        font-weight: 590;
+        text-align: center;
+        transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+      }
+
+      .inspector-dropzone:hover,
+      .inspector-dropzone.is-dragover {
+        border-color: var(--winter-deep);
+        background: var(--accent-soft);
+        color: var(--winter-deep);
+      }
+
+      .inspector-dropzone svg {
+        width: 17px;
+        height: 17px;
+        color: var(--winter-deep);
+        flex-shrink: 0;
+      }
+
+      .inspector-result {
+        display: none;
+        flex-direction: column;
+        gap: 11px;
+        padding: 13px;
+        border-radius: 13px;
+        background: var(--bg-recess);
+        border: 1px solid var(--line-strong);
+      }
+
+      .inspector-result.is-visible {
+        display: flex;
+      }
+
+      .inspector-meta-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .inspector-thumb {
+        width: 56px;
+        height: 56px;
+        border-radius: 10px;
+        object-fit: cover;
+        background: var(--bg-paper);
+        border: 1px solid var(--line-strong);
+        flex-shrink: 0;
+      }
+
+      .inspector-file-info {
+        min-width: 0;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .inspector-file-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .inspector-filename {
+        font-size: 13px;
+        font-weight: 680;
+        color: var(--ink-1);
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .inspector-spec {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 640;
+        padding: 2px 8px;
+        border-radius: 6px;
+        background: var(--bg-paper);
+        border: 1px solid var(--line-strong);
+        color: var(--ink-2);
+      }
+
+      .inspector-pills {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
+      .inspector-prompt-box {
+        margin: 0;
+        padding: 11px 12px;
+        border-radius: 10px;
+        background: var(--bg-paper);
+        border: 1px solid var(--line-strong);
+        color: var(--ink-1);
+        font-family: var(--mono);
+        font-size: 12px;
+        line-height: 1.55;
+        max-height: 160px;
+        overflow-y: auto;
+        white-space: pre-wrap;
+        word-break: break-word;
+        user-select: text;
+        scrollbar-width: thin;
+      }
+
+      .inspector-prompt-box.is-empty {
+        color: var(--ink-3);
+        font-family: var(--sans);
+      }
+
+      /* GitHub Cloud Sync & Hot-Reload Card */
+      .cloud-update-card {
+        margin-top: 16px;
+        background: var(--bg-paper);
+        border-radius: var(--r-outer);
+        box-shadow: var(--shadow-card);
+        padding: 18px;
+        display: none;
+        flex-direction: column;
+        gap: 12px;
+        transition: box-shadow 0.2s ease;
+      }
+
+      .cloud-update-card.is-visible {
+        display: flex;
+      }
+
+      .cloud-update-card.is-highlighted {
+        box-shadow: var(--shadow-primary);
+      }
+
+      .upd-status-panel {
+        border-radius: 13px;
+        background: var(--bg-recess);
+        border: 1px solid var(--line-strong);
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .upd-status-panel.is-ready {
+        background: var(--brand-wx-bg);
+        border-color: var(--brand-wx-border);
+      }
+
+      .upd-status-panel.has-new {
+        background: var(--accent-soft);
+        border-color: var(--winter-deep);
+      }
+
+      .upd-status-headline {
+        font-size: 13px;
+        font-weight: 680;
+        color: var(--ink-1);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .upd-status-panel.is-ready .upd-status-headline {
+        color: var(--brand-wx);
+      }
+
+      .upd-status-sub {
+        font-size: 12px;
+        color: var(--ink-2);
+        line-height: 1.5;
+      }
+
+      .upd-actions-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .upd-dir-chip {
+        font-size: 11px;
+        font-weight: 620;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: var(--bg-recess);
+        border: 1px solid var(--line-strong);
+        color: var(--ink-2);
+      }
+
+      .upd-dir-chip.is-bound {
+        background: var(--brand-wx-bg);
+        border-color: var(--brand-wx-border);
+        color: var(--brand-wx);
+      }
+
+      /* Subtle Footer Bar for Floating Window Shortcut */
+      .flow-footer {
+        margin-top: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 7px;
+        font-size: 11.5px;
+        color: var(--ink-3);
+      }
+
+      kbd.key-badge {
+        display: inline-flex;
+        align-items: center;
+        height: 22px;
+        padding: 0 8px;
+        border-radius: 6px;
+        background: var(--bg-paper);
+        border: 1px solid var(--line-strong);
+        color: var(--ink-2);
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 620;
+      }
+
+      .toast-island {
+        position: fixed;
+        left: 50%;
+        bottom: 20px;
+        transform: translateX(-50%);
+        padding: 8px 15px;
+        border-radius: 999px;
+        background: #201C3D;
+        color: #F2F5FA;
+        font-size: 12.5px;
+        font-weight: 590;
+        box-shadow: 0 12px 28px rgba(32, 28, 61, 0.32);
+        display: none;
+        z-index: 50;
+        white-space: nowrap;
+      }
+
+      /* Narrow Viewports (<980px): Vertical 1 ↓ 2 ↓ 3 Timeline Flow */
+      @media (max-width: 979px) {
+        .stepper-rail {
+          padding: 11px 14px;
+          gap: 6px;
+        }
+
+        .stepper-label {
+          font-size: 12px;
+        }
+
+        .stepper-track {
+          min-width: 16px;
+        }
+
+        .flow-grid {
+          grid-template-columns: 1fr;
+          gap: 6px;
+        }
+
+        .flow-connector {
+          height: 28px;
+        }
+
+        .flow-connector-pill svg {
+          transform: rotate(90deg);
+        }
+      }
+
+      @media (max-width: 560px) {
+        .page-shell {
+          padding: 16px 14px 32px;
+        }
+
+        .stepper-label {
+          display: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      
+      <header class="top-bar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3.2v7.8" />
+              <path d="m5.8 8.1 3.2 3.2 3.2-3.2" />
+              <path d="M3.8 14.3h10.4" />
+            </svg>
+          </span>
+          <div class="brand-title" id="onb-brand-title">MJ 原图与提示词采集器</div>
+        </div>
+
+        <div class="top-controls">
+          <div class="seg-pill-group" id="onb-theme-tabs" role="group" aria-label="界面外观">
+            <button type="button" class="seg-pill-btn is-active" data-theme="light">冬日晴空</button>
+            <button type="button" class="seg-pill-btn" data-theme="dark">冬夜晴空</button>
+            <button type="button" class="seg-pill-btn" data-theme="system">跟随系统</button>
+          </div>
+
+          <button type="button" class="primary-btn" id="hero-open-mj-btn">
+            <span>前往 Midjourney</span>
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 12 12.5 5.5" />
+              <path d="M7.2 5.5h5.3v5.3" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      
+      <nav class="stepper-rail" aria-label="上手流程">
+        <div class="stepper-node" id="stepper-node-1">
+          <span class="stepper-circle">
+            <span class="step-num">1</span>
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m3.8 9.4 3.3 3.3 7.1-7.2" />
+            </svg>
+          </span>
+          <span class="stepper-label">固定插件到工具栏</span>
+        </div>
+
+        <div class="stepper-track" id="stepper-track-1" aria-hidden="true">
+          <span class="stepper-track-line"></span>
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.5 9h10.5" />
+            <path d="m10 5 4 4-4 4" />
+          </svg>
+        </div>
+
+        <div class="stepper-node" id="stepper-node-2">
+          <span class="stepper-circle">
+            <span class="step-num">2</span>
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m3.8 9.4 3.3 3.3 7.1-7.2" />
+            </svg>
+          </span>
+          <span class="stepper-label">自动确认保存去向</span>
+        </div>
+
+        <div class="stepper-track is-active" id="stepper-track-2" aria-hidden="true">
+          <span class="stepper-track-line"></span>
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.5 9h10.5" />
+            <path d="m10 5 4 4-4 4" />
+          </svg>
+        </div>
+
+        <div class="stepper-node is-active" id="stepper-node-3">
+          <span class="stepper-circle">
+            <span class="step-num">3</span>
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m3.8 9.4 3.3 3.3 7.1-7.2" />
+            </svg>
+          </span>
+          <span class="stepper-label">试存首张带词原图</span>
+        </div>
+      </nav>
+
+      
+      <main class="flow-grid">
+        
+        <section class="step-card" id="step-card-1" aria-labelledby="step1-title">
+          <div class="step-card-head">
+            <div class="step-tag" id="step1-title">
+              <span class="step-num-badge">01</span>
+              <span>固定插件</span>
+            </div>
+            <span class="step-done-chip">
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m3.8 9.4 3.3 3.3 7.1-7.2" />
+              </svg>
+              <span>已完成</span>
+            </span>
+          </div>
+
+          
+          <div class="pin-diagram-box" aria-hidden="true">
+            <svg class="pin-diagram-svg" viewBox="0 0 264 122" fill="none" xmlns="http://www.w3.org/2000/svg">
+              
+              <rect x="6" y="6" width="252" height="34" rx="9" fill="var(--bg-paper)" stroke="var(--line-strong)" />
+              <rect x="14" y="13" width="132" height="20" rx="10" fill="var(--bg-recess)" />
+              <text x="24" y="26.5" fill="var(--ink-3)" font-family="ui-monospace, monospace" font-size="10">midjourney.com</text>
+
+              
+              <rect x="166" y="13" width="20" height="20" rx="5" fill="var(--winter-deep)" />
+              <path d="M176 17.2v6.2M173.4 21l2.6 2.6 2.6-2.6M172 26.2h8" stroke="var(--winter-deep-contrast)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+              
+              <rect x="194" y="10" width="26" height="26" rx="7" fill="var(--accent-soft)" stroke="var(--winter-deep)" stroke-width="1.3" />
+              <path d="M205 16.5a1.6 1.6 0 1 1 3.2 0h2.1a1 1 0 0 1 1 1v2.1a1.6 1.6 0 1 1 0 3.2v2.1a1 1 0 0 1-1 1h-6.6a1 1 0 0 1-1-1v-2.1a1.6 1.6 0 1 0 0-3.2v-2.1a1 1 0 0 1 1-1h1.3Z" stroke="var(--winter-deep)" stroke-width="1.35" stroke-linejoin="round" />
+
+              
+              <circle cx="238" cy="17.5" r="1.3" fill="var(--ink-3)" />
+              <circle cx="238" cy="23" r="1.3" fill="var(--ink-3)" />
+              <circle cx="238" cy="28.5" r="1.3" fill="var(--ink-3)" />
+
+              
+              <path d="M207 38v13" stroke="var(--winter-deep)" stroke-width="1.4" stroke-dasharray="2.5 2.5" stroke-linecap="round" />
+
+              
+              <rect x="12" y="53" width="242" height="60" rx="11" fill="var(--bg-paper)" stroke="var(--line-strong)" />
+              <rect x="22" y="72" width="22" height="22" rx="6" fill="var(--winter-deep)" />
+              <path d="M33 76.6v6.8M30.1 80.7l2.9 2.9 2.9-2.9M28.6 86.2h8.8" stroke="var(--winter-deep-contrast)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="51" y="86.5" fill="var(--ink-1)" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10.2" font-weight="650">MJ 原图与提示词采集器</text>
+
+              
+              <path d="M181 83h14m-3.5-3.5L195 83l-3.5 3.5" stroke="var(--winter-deep)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+              
+              <rect x="203" y="66" width="41" height="34" rx="9" fill="var(--accent-soft)" stroke="var(--winter-deep)" stroke-width="1.5" />
+              <path d="m226.1 74.8 3.6 3.6-2.2 2.2.7 3.6-2.2 2.2-3.3-3.3-4.1 4.1M221 77.6l3.6.7 2.2-2.2M220.1 78.6l5.8 5.8" stroke="var(--winter-deep)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <ul class="short-checklist">
+            <li>
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m11.5 3.2 3.3 3.3-2.1 2.1.7 3.5-2.2 2.2-3.1-3.1-3.8 3.8" />
+                <path d="m6.8 5.8 3.5.7 2.1-2.1" />
+                <path d="m5.9 6.7 5.4 5.4" />
+              </svg>
+              <span>右上角点拼图 → 钉住插件</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 5.2A1.7 1.7 0 0 1 4.2 3.5h3.1c.48 0 .93.21 1.24.58l.92 1.1c.31.37.76.57 1.24.57h3.1a1.7 1.7 0 0 1 1.7 1.7v5.35a1.7 1.7 0 0 1-1.7 1.7H4.2a1.7 1.7 0 0 1-1.7-1.7V5.2Z" />
+              </svg>
+              <span>保留解压目录（勿删原文件夹）</span>
+            </li>
+          </ul>
+
+          <div class="step1-action-wrap">
+            <button type="button" class="secondary-btn step1-btn" id="step1-done-btn">
+              <span id="step1-done-label">我已钉好</span>
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.8 9h10.4" />
+                <path d="m10.2 5 4 4-4 4" />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        
+        <div class="flow-connector" id="flow-conn-1" aria-hidden="true">
+          <span class="flow-connector-pill">
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3.8 9h10.4" />
+              <path d="m10.2 5 4 4-4 4" />
+            </svg>
+          </span>
+        </div>
+
+        
+        <section class="step-card" id="step-card-2" aria-labelledby="step2-title">
+          <div class="step-card-head">
+            <div class="step-tag" id="step2-title">
+              <span class="step-num-badge">02</span>
+              <span>保存去向</span>
+            </div>
+            <span class="step-done-chip">
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m3.8 9.4 3.3 3.3 7.1-7.2" />
+              </svg>
+              <span>已就绪</span>
+            </span>
+          </div>
+
+          <div class="dest-stage">
+            <span class="live-badge is-local" id="eagle-live-badge">
+              <span class="live-dot"></span>
+              <span id="eagle-live-text">正在检测...</span>
+            </span>
+
+            
+            <div class="dest-panel" id="eagle-online-panel" style="display: none">
+              <div class="dest-one-liner tabular" id="eagle-online-summary">自动归档至 Eagle（读到 0 个目录）</div>
+              <div class="eagle-actions">
+                <button type="button" class="secondary-btn" id="recheck-online-btn">重新检测</button>
+              </div>
+            </div>
+
+            
+            <div class="dest-panel" id="eagle-offline-panel">
+              <div class="dest-one-liner" id="eagle-offline-detail">直接存入系统「下载」· 无需安装 Eagle</div>
+              <div class="eagle-actions">
+                <button type="button" class="secondary-btn" id="wake-eagle-btn">
+                  <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 12 12.5 5.5" />
+                    <path d="M7.2 5.5h5.3v5.3" />
+                  </svg>
+                  <span>唤醒 Eagle</span>
+                </button>
+                <button type="button" class="secondary-btn" id="retry-eagle-btn">重新检测</button>
+              </div>
+            </div>
+          </div>
+
+          <details class="token-drawer" id="onb-token-drawer">
+            <summary>
+              <span>Eagle 4 API Token（可选）</span>
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m4.8 6.8 4.2 4.2 4.2-4.2" />
+              </svg>
+            </summary>
+            <div class="token-row">
+              <input
+                type="password"
+                id="onb-token-input"
+                class="token-input"
+                placeholder="粘贴 Token（默认留空）"
+                autocomplete="off"
+              />
+              <button type="button" class="secondary-btn" id="onb-save-token-btn">保存</button>
+            </div>
+          </details>
+        </section>
+
+        
+        <div class="flow-connector" id="flow-conn-2" aria-hidden="true">
+          <span class="flow-connector-pill">
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3.8 9h10.4" />
+              <path d="m10.2 5 4 4-4 4" />
+            </svg>
+          </span>
+        </div>
+
+        
+        <section class="step-card is-primary" id="step-card-3" aria-labelledby="step3-title">
+          <div class="step-card-head">
+            <div class="step-tag" id="step3-title">
+              <span class="step-num-badge">03</span>
+              <span>点一下试存</span>
+            </div>
+            <span class="step-done-chip">
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m3.8 9.4 3.3 3.3 7.1-7.2" />
+              </svg>
+              <span>已完成</span>
+            </span>
+          </div>
+
+          <h2 class="step3-headline">点击图片右上角按钮试存</h2>
+
+          <div class="sandbox-stage-wrap" id="sandbox-stage-wrap">
+            <button type="button" class="pointer-callout" id="sandbox-pointer-callout" aria-label="点这里试存">
+              <span>点这里试存</span>
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 5.5 12.5 12.5" />
+                <path d="M7.5 12.5h5v-5" />
+              </svg>
+            </button>
+
+            <div class="sandbox-stage" id="sandbox-stage">
+              <div class="save-target-anchor">
+                <span class="save-pulse-ring" aria-hidden="true"></span>
+                <button type="button" class="liquid-save-capsule" id="sandbox-save-btn">
+                  <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 3v8" />
+                    <path d="m5.7 7.9 3.3 3.3 3.3-3.3" />
+                    <path d="M3.8 14.4h10.4" />
+                  </svg>
+                  <span id="sandbox-save-label">保存原图与提示词</span>
+                </button>
+              </div>
+
+              
+              <svg class="sandbox-artwork" id="sandbox-svg" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Midjourney 示例生图">
+                <defs>
+                  <linearGradient id="skyGrad" x1="0%" y1="0%" x2="85%" y2="100%">
+                    <stop offset="0%" stop-color="#251F4A" />
+                    <stop offset="46%" stop-color="#4A5C8A" />
+                    <stop offset="82%" stop-color="#9EBAD9" />
+                    <stop offset="100%" stop-color="#DCEAF6" />
+                  </linearGradient>
+                  <radialGradient id="moonGlow" cx="76%" cy="24%" r="36%">
+                    <stop offset="0%" stop-color="#FFFDF5" stop-opacity="0.72" />
+                    <stop offset="45%" stop-color="#D9ECFA" stop-opacity="0.24" />
+                    <stop offset="100%" stop-color="#9EBAD9" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="snowField" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#D7E6F4" />
+                    <stop offset="45%" stop-color="#B9CCE4" />
+                    <stop offset="100%" stop-color="#7F95B8" />
+                  </linearGradient>
+                  <linearGradient id="warmGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FFF3D6" stop-opacity="0.92" />
+                    <stop offset="55%" stop-color="#F7C99B" stop-opacity="0.78" />
+                    <stop offset="100%" stop-color="#C89396" stop-opacity="0.62" />
+                  </linearGradient>
+                </defs>
+                <rect width="800" height="500" fill="url(#skyGrad)" />
+                <rect width="800" height="500" fill="url(#moonGlow)" />
+                <circle cx="608" cy="118" r="30" fill="#FFFDF6" fill-opacity="0.88" />
+                <path d="M0 315 L145 232 L290 292 L455 206 L620 284 L800 220 L800 375 L0 375 Z" fill="#3B4972" fill-opacity="0.58" />
+                <path d="M0 335 L195 270 L370 320 L565 252 L730 310 L800 288 L800 392 L0 392 Z" fill="#5B6E99" fill-opacity="0.65" />
+                <path d="M0 338 Q240 320 490 335 T800 328 L800 500 L0 500 Z" fill="url(#snowField)" />
+                <ellipse cx="400" cy="396" rx="185" ry="30" fill="#FCE5C2" fill-opacity="0.38" />
+                <rect x="218" y="216" width="364" height="132" rx="4" fill="#1F243D" fill-opacity="0.76" stroke="#E7F1FB" stroke-opacity="0.65" stroke-width="2" />
+                <rect x="234" y="230" width="104" height="106" fill="url(#warmGlass)" />
+                <rect x="348" y="230" width="104" height="106" fill="url(#warmGlass)" />
+                <rect x="462" y="230" width="104" height="106" fill="url(#warmGlass)" />
+                <path d="M188 216 L612 216 L596 203 L204 203 Z" fill="#F4F8FD" />
+                <rect x="196" y="346" width="408" height="9" rx="2" fill="#DCE8F5" />
+              </svg>
+
+              <div class="sandbox-overlay-meta">
+                <div class="sandbox-pills tabular">
+                  <span class="overlay-pill">--v 7</span>
+                  <span class="overlay-pill">--ar 3:4</span>
+                  <span class="overlay-pill is-accent">--p x7k9m2</span>
+                  <span class="overlay-pill is-accent">--sref 28491038</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          
+          <div class="receipt-box" id="sandbox-receipt" aria-live="polite">
+            <div class="receipt-summary-row">
+              <span class="receipt-status">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m3.8 9.4 3.3 3.3 7.1-7.2" />
+                </svg>
+                <span id="receipt-status-title">已保存 PNG + 提示词</span>
+              </span>
+              <span class="receipt-inline-codes tabular">
+                <span class="meta-pill">--p x7k9m2</span>
+                <span class="meta-pill">--sref 28491038</span>
+              </span>
+            </div>
+
+            <div class="receipt-actions">
+              <button type="button" class="mini-action-btn" id="receipt-copy-prompt-btn">复制指令</button>
+              <button type="button" class="mini-action-btn" id="receipt-copy-p-btn">复制 --p</button>
+              <button type="button" class="primary-btn receipt-cta-btn" id="sandbox-open-mj-btn">
+                <span>打开 Midjourney 开始使用</span>
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.8 9h10.4" />
+                  <path d="m10.2 5 4 4-4 4" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          
+          <div class="gesture-strip" aria-label="支持存图方式">
+            <span class="gesture-chip">悬停点右上角</span>
+            <span class="gesture-chip">左键拖图选目录</span>
+            <span class="gesture-chip">右键菜单保存</span>
+            <span class="gesture-chip is-kbd" id="kbd-quick-click">Alt+Shift+单击</span>
+          </div>
+        </section>
+      </main>
+
+      <section class="inspector-card" id="inspector" aria-labelledby="inspector-heading">
+        <div class="inspector-head">
+          <div class="inspector-title-wrap">
+            <span class="inspector-title" id="inspector-heading">
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="8.2" cy="8.2" r="5.2" />
+                <path d="m12.2 12.2 3.3 3.3" />
+              </svg>
+              <span>本地原图提示词读取器</span>
+            </span>
+            <span class="inspector-privacy-chip">100% 本地内存解析 · 不上传</span>
+          </div>
+
+          <div>
+            <input
+              type="file"
+              id="local-img-input"
+              accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp"
+              hidden
+            />
+            <button type="button" class="secondary-btn" id="inspector-pick-btn">
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 5.2A1.7 1.7 0 0 1 4.2 3.5h3.1c.48 0 .93.21 1.24.58l.92 1.1c.31.37.76.57 1.24.57h3.1a1.7 1.7 0 0 1 1.7 1.7v5.35a1.7 1.7 0 0 1-1.7 1.7H4.2a1.7 1.7 0 0 1-1.7-1.7V5.2Z" />
+              </svg>
+              <span>选择本地图片...</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="inspector-dropzone" id="inspector-dropzone" role="button" tabindex="0">
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.4" y="3.2" width="13.2" height="11.6" rx="2.2" />
+            <circle cx="6.4" cy="7.1" r="1.3" />
+            <path d="m3.4 13.1 3.8-3.6 2.8 2.6 2.2-2 2.4 2.3" />
+          </svg>
+          <span>将「下载」目录里的 PNG / JPG / WebP 原图直接拖入此处，立即查看并一键复制提示词、--p 与 --sref</span>
+        </div>
+
+        <div class="inspector-result" id="inspector-result" aria-live="polite">
+          <div class="inspector-meta-top">
+            <img class="inspector-thumb" id="insp-thumb" alt="" />
+            <div class="inspector-file-info">
+              <div class="inspector-file-row">
+                <span class="inspector-filename" id="insp-filename"></span>
+                <span class="inspector-spec tabular" id="insp-spec"></span>
+              </div>
+              <div class="inspector-pills tabular" id="insp-pills"></div>
+            </div>
+          </div>
+
+          <pre class="inspector-prompt-box" id="insp-prompt-box"></pre>
+
+          <div class="receipt-actions">
+            <button type="button" class="primary-btn" id="insp-copy-full-btn" style="height: 30px; font-size: 12px">复制完整指令</button>
+            <button type="button" class="mini-action-btn" id="insp-copy-core-btn">复制纯提示词</button>
+            <button type="button" class="mini-action-btn" id="insp-copy-p-btn" style="display: none">复制 --p</button>
+            <button type="button" class="mini-action-btn" id="insp-copy-sref-btn" style="display: none">复制 --sref</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="cloud-update-card" id="update" aria-labelledby="update-heading">
+        <div class="inspector-head">
+          <div class="inspector-title-wrap">
+            <span class="inspector-title" id="update-heading">
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5.2 13.8h8.1a3.1 3.1 0 0 0 .4-6.17A4.4 4.4 0 0 0 5.1 6.4a3.4 3.4 0 0 0 .1 7.4Z" />
+              </svg>
+              <span>GitHub 云端一键同步更新</span>
+            </span>
+            <span class="inspector-privacy-chip tabular" id="upd-ver-chip">当前 v0.3.0</span>
+          </div>
+
+          <span class="upd-dir-chip tabular" id="upd-dir-chip">首次同步选一次插件文件夹即可</span>
+        </div>
+
+        <div class="upd-status-panel" id="upd-status-panel" aria-live="polite">
+          <div class="upd-status-headline" id="upd-status-headline">正在检查 GitHub 仓库最新版本...</div>
+          <div class="upd-status-sub" id="upd-status-sub">校验通过后将直接更新本地 midjourney-eagle-clipper 目录并自动热重载，无需手动重新安装。</div>
+        </div>
+
+        <div class="upd-actions-row">
+          <button type="button" class="primary-btn" id="upd-sync-btn">
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14.5 9a5.5 5.5 0 1 1-1.6-3.9" />
+              <path d="M14.6 3.4v2.9h-2.9" />
+            </svg>
+            <span id="upd-sync-btn-label">检查并同步更新</span>
+          </button>
+          <button type="button" class="secondary-btn" id="upd-bind-btn">绑定本地插件目录</button>
+          <button type="button" class="secondary-btn" id="upd-zip-btn">下载最新 ZIP 包</button>
+          <button type="button" class="secondary-btn" id="upd-repo-btn">GitHub 仓库 ↗</button>
+        </div>
+      </section>
+
+      <footer class="flow-footer">
+        <span>采集悬浮窗显隐</span>
+        <kbd class="key-badge" id="kbd-toggle-win">Alt + Shift + W</kbd>
+      </footer>
+    </div>
+
+    <div class="toast-island" id="onb-toast"></div>
+    <script type="module" src="onboarding.js"></script>
+  </body>
+</html>
