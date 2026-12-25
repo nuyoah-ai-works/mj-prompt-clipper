@@ -5,7 +5,7 @@
 
 ## 一、首次安装（3 步完成）
 
-1. 前往 [Releases 最新发行页](https://github.com/nuyoah-ai-works/mj-prompt-clipper/releases/latest) 下载 `MJ原图与提示词采集器-Chrome试用包-v0.3.0.zip`（或直接点击本仓库右上角 `Code -> Download ZIP`），**完整解压缩**到电脑固定位置（如 `文档/Chrome插件/`，安装后请勿删除该文件夹）。
+1. [点此直接下载最新 Chrome / Edge 安装压缩包 (.zip)](https://github.com/nuyoah-ai-works/mj-prompt-clipper/releases/latest/download/midjourney-eagle-clipper-chrome.zip)（也可在 [Releases 发行页](https://github.com/nuyoah-ai-works/mj-prompt-clipper/releases/latest) 查看历史版本，或点右上角 `Code -> Download ZIP`），**完整解压缩**到电脑固定位置（如 `文档/Chrome插件/`，安装后请勿删除该文件夹）。
 2. 可双击解压目录里的 `00-双击看3步安装图解.html` 一键复制 `chrome://extensions`，粘贴到 Chrome 地址栏回车（Edge 浏览器输入 `edge://extensions`）。
 3. 开启右上角**「开发者模式」**，点击左上角**「加载已解压的扩展程序」**，选中解压目录里的 **`midjourney-eagle-clipper`** 文件夹即可（已打开的 Midjourney 标签页无需刷新立即生效）。
 
