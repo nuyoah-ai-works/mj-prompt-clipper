@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "version": "0.3.0",
-  "releasedAt": "2026-12-25",
+  "version": "0.3.1",
+  "releasedAt": "2026-12-26",
   "repo": "nuyoah-ai-works/mj-prompt-clipper",
   "extensionDir": "midjourney-eagle-clipper",
   "releaseZipUrl": "https://github.com/nuyoah-ai-works/mj-prompt-clipper/releases/latest/download/midjourney-eagle-clipper-chrome.zip",
   "releasePageUrl": "https://github.com/nuyoah-ai-works/mj-prompt-clipper/releases/latest",
-  "notes": "支持插件内一键从 GitHub 同步热重载、无损 PNG 原图拉取与本地原图提示词读取器",
+  "notes": "修复扩展重载与右键菜单并发初始化产生的运行错误记录",
   "files": [
     {
       "path": "background.js",
-      "size": 52023,
-      "sha256": "88f614a804fe347e6cb2c0c7c573fc5f7d1e25ab1f57af7ae1867b96ed3a1991"
+      "size": 52498,
+      "sha256": "99aecf5afd673c9f66939740fafe8e0d52606170559abf80c51bcc2e37ee1c38"
     },
     {
       "path": "content-main.js",
-      "size": 15507,
-      "sha256": "618fdeecda9d09191d5ee485d4e5f7fc09740252113812dfcf7a612c78dad377"
+      "size": 15579,
+      "sha256": "0bab82485428cc02511d708a61912d45621f6f5f55d1a2f6e22eb345c69b8a8c"
     },
     {
       "path": "content-ui.js",
-      "size": 89970,
-      "sha256": "dd455b51ad1a2f6572a8706539f7c59f6a988864927549c417315f57089e69e0"
+      "size": 90034,
+      "sha256": "06feb31c2553fb896c923f494caea2899c60a8eec758e9f253adf5e642af9902"
     },
     {
       "path": "dnr-rules.json",
@@ -51,7 +51,7 @@
     {
       "path": "manifest.json",
       "size": 1923,
-      "sha256": "904cfcc6f1eea96744c3a505607d4ad1bbf99bebbd98677d741bfacd5fd3af5a"
+      "sha256": "577c4d123ea2c98e5fd701bdd64aac2d9fbc2e249100d5b7927bdfd03f8cd1bd"
     },
     {
       "path": "onboarding.html",
@@ -70,8 +70,8 @@
     },
     {
       "path": "popup.js",
-      "size": 29044,
-      "sha256": "0305347d1b1499cb7ca4cb273543108602ad5a84e3da7dc01e112ad864b8849c"
+      "size": 29117,
+      "sha256": "52b072671f3874b52c009e1e10a68590d30530a1c9b0027fd4530db8ea694504"
     }
   ]
 }

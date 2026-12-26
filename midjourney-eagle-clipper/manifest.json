@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "MJ 原图与提示词采集器",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "在 Midjourney 网页一键或拖拽采集无损原图，自动捕获并内嵌完整提示词、--p 个性化码与 --sref 参数，支持存入本机 Eagle 或直接本地无损下载。",
   "permissions": [
     "storage",

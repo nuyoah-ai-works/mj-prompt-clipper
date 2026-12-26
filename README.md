@@ -1,4 +1,4 @@
-# MJ 原图与提示词采集器 (v0.3.0)
+# MJ 原图与提示词采集器 (v0.3.1)
 
 面向 Windows 与 macOS 桌面版 Chrome / Edge 的 Midjourney 无损原图与提示词归档扩展（Manifest V3）。
 在 Midjourney 网页看图时，一键或拖拽即可保存**与官方下载逐像素一致的无损 PNG 原图**，同时将完整提示词、`--p` 个性化码、`--sref` 参数字节级无损写入图片内部，无论是否安装 Eagle 均可开箱即用。
