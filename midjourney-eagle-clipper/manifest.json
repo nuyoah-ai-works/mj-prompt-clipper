@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "MJ 原图与提示词采集器",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "在 Midjourney 网页一键或拖拽采集无损原图，自动捕获并内嵌完整提示词、--p 个性化码与 --sref 参数，支持存入本机 Eagle 或直接本地无损下载。",
   "permissions": [
     "storage",
@@ -18,7 +18,8 @@
     "https://midjourney.com/*",
     "https://alpha.midjourney.com/*",
     "https://cdn.midjourney.com/*",
-    "https://mj.run/*"
+    "https://mj.run/*",
+    "https://storage.googleapis.com/*"
   ],
   "declarative_net_request": {
     "rule_resources": [
